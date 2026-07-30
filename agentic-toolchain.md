@@ -10,9 +10,6 @@ Preinstalled on `PATH`:
 - `dust`
 - `hyperfine`
 
-Support runtime only:
-- `vcredist2022`
-
 Assume agents call these from Python or `uvx`.
 Prefer direct argv-style subprocess calls.
 Do not probe availability unless the first real command fails.

@@ -10,8 +10,7 @@ $packages = @(
     "eza",
     "fd",
     "hyperfine",
-    "ripgrep",
-    "vcredist2022"
+    "ripgrep"
 )
 
 foreach ($pkg in $packages) {

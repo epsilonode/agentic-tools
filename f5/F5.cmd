@@ -7,8 +7,7 @@ echo | set /p dummy="Refreshing environment variables from registry for cmd.exe.
 goto main
 
 :SetFromReg
-    "%WinDir%\System32\Reg" QUERY "%~1" /v "%~2" > "%TEMP%\_f5_envset.tmp" 2>NUL
-    for /f "usebackq skip=2 tokens=2,*" %%A IN ("%TEMP%\_f5_envset.tmp") do (
+    for /f "skip=2 tokens=2,*" %%A IN ('reg QUERY "%~1" /v "%~2" 2^>nul') do (
         set "tempvar=%%B"
         set "__tempvar=!tempvar:"=!"
 
@@ -26,8 +25,7 @@ goto main
     goto :EOF
 
 :GetRegEnv
-    "%WinDir%\System32\Reg" QUERY "%~1" > "%TEMP%\_f5_envget.tmp"
-    for /f "usebackq skip=2" %%A IN ("%TEMP%\_f5_envget.tmp") do (
+    for /f "skip=2" %%A IN ('reg QUERY "%~1" 2^>nul') do (
         if /I not "%%~A"=="Path" (
             call :SetFromReg "%~1" "%%~A" "%%~A"
         )
@@ -47,9 +45,6 @@ goto main
     endlocal
 
     echo/set "Path=%%Path_HKLM%%;%%Path_HKCU%%" >> "%TEMP%\_f5_env.cmd"
-
-    del /f /q "%TEMP%\_f5_envset.tmp" 2>nul
-    del /f /q "%TEMP%\_f5_envget.tmp" 2>nul
 
     set "OriginalUserName=%USERNAME%"
     set "OriginalArchitecture=%PROCESSOR_ARCHITECTURE%"

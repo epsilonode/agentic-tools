@@ -21,7 +21,11 @@ function Get-F5RegistryValue {
             return [string]::Join(';', $rawValue)
         }
 
-        return [string] $rawValue
+        $value = [string] $rawValue
+        if ($kind -eq [Microsoft.Win32.RegistryValueKind]::ExpandString) {
+            $value = [System.Environment]::ExpandEnvironmentVariables($value)
+        }
+        return $value
     }
     finally {
         $key.Dispose()

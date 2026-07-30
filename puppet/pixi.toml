@@ -1,0 +1,15 @@
+[workspace]
+name = "puppet"
+version = "0.1.0"
+description = "Browser automation toolchain — Node.js, PM2, Playwright, Puppeteer, agent-browser, and pnpm managed via Pixi"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+nodejs = ">=20"
+pnpm = ">=10"
+
+[tasks]
+setup = "pnpm add -g pm2 playwright puppeteer agent-browser & pixi global install nodejs pnpm playwright agent-browser"
+setup-global = "pnpm add -g pm2 playwright puppeteer agent-browser"
+global-install = "pixi global install nodejs pnpm playwright agent-browser"
